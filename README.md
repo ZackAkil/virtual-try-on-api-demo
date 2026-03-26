@@ -10,6 +10,16 @@ A Flask-based API for a virtual try-on application. This project uses the Google
 - **Google Vertex AI Integration:** Utilizes the `virtual-try-on-001` model via the `google-genai` SDK to generate composite images.
 - **Base64 Image Handling:** Accepts and returns images in base64 format for easy integration with frontend applications.
 
+## Architecture
+
+```mermaid
+graph LR
+    Client[Web Browser] -->|POST /try-on| Flask[Flask API]
+    Flask -->|Fetch Product| Local[static/t-shirt.png]
+    Flask -->|Generate Try-On| VertexAI[Google Vertex AI]
+    VertexAI -->|Generated Image| Flask
+    Flask -->|Base64| Client
+```
 
 ## Prerequisites
 
