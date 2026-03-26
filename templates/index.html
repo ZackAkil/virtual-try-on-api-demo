@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Product</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="product-grid">
+        <section class="product-visual">
+            <div class="visual-content">
+                <div id="product-images" class="images-container">
+                    <!-- Product Image -->
+                    <img src="{{ url_for('static', filename='t-shirt.png') }}" alt="Minimalist T-Shirt" class="product-image">
+                </div>
+            </div>
+        </section>
+        <section class="product-info">
+            <header>
+                <h1>Scalable T-Shirt</h1>
+                <p class="subtitle">Flexibility for the modern developer</p>
+            </header>
+            
+            <div class="description">
+                <p>Scalable T-Shirt is a timeless t-shirt designed for those who appreciate flexibility and robustness. </p>
+                <div class="button-group">
+                    <button id="try-on-btn" class="cta-button secondary">Virtual Try On</button>
+                    <button id="fetch-btn" class="cta-button" disabled>Out of Stock</button>
+                </div>
+
+                <div class="powered-by">
+                    <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/generate-virtual-try-on-images" target="_blank" rel="noopener noreferrer">
+                        Powered by Virtual Try-On on Vertex AI
+                    </a>
+                </div>
+                
+                <!-- Inline Camera UI -->
+                <div id="camera-container" class="camera-container expandable hidden">
+                    <video id="camera-feed" autoplay playsinline></video>
+                    <canvas id="capture-canvas" class="hidden"></canvas>
+                    <div class="camera-controls">
+                        <button id="capture-btn" class="cta-button">Capture</button>
+                        <button id="close-camera-btn" class="cta-button secondary">Cancel</button>
+                    </div>
+                </div>
+
+                <p id="message-display" class="message"></p>
+                
+        
+            </div>
+
+            <div class="price">
+                <span>$42.00</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

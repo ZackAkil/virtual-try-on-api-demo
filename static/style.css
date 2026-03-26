@@ -1,0 +1,272 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --accent-color: #333;
+    --secondary-bg: #f4f4f4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    overflow-x: hidden; /* Prevent horizontal scroll only */
+    overflow-y: auto;   /* Allow vertical scroll */
+}
+
+/* Camera feed styles moved to component section */
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Inline Camera */
+    min-height: 100vh;
+    height: auto;
+}
+
+.camera-container {
+    width: 100%;
+    /* margin-top: 1rem;  Moved to .expanded */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.camera-container.hidden {
+    display: none;
+}
+
+/* Camera Feed Sizing */
+#camera-feed {
+    width: 100%;
+    border-radius: 4px;
+    background-color: #000;
+    object-fit: cover;
+}
+
+/* Height Expansion Animation */
+/* Height Expansion Animation */
+.expandable {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-top: 0; /* Important for smoothness */
+    transition: max-height 0.6s ease-out, opacity 0.6s ease-out, margin-top 0.6s ease;
+}
+
+.expandable.expanded {
+    max-height: 1200px; /* Increased from 600px to avoid clipping on large screens */
+    opacity: 1;
+    margin-top: 1rem;
+}
+
+.camera-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.camera-controls .cta-button {
+    padding: 10px 20px;
+    font-size: 0.8rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Left/Top Section: Visual */
+.product-visual {
+    background-color: var(--secondary-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.visual-content {
+    width: 100%;
+    max-width: 600px; /* Limit width but allow scaling */
+    display: flex;
+    flex-direction: column; /* Stack images if needed */
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0; /* Add some vertical breathing room */
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: scale-down;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));
+    transition: filter 0.8s ease, opacity 0.8s ease, transform 0.8s ease;
+}
+
+.no-transition {
+    transition: none !important;
+}
+
+.product-image.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    filter: blur(20px);
+    transition: opacity 1.5s ease, filter 1.5s ease;
+    z-index: 2;
+}
+
+.product-image.loading {
+    /* Restore visibility and Pulse animation */
+    opacity: 1;
+    animation: hue-blur-pulse 2s infinite alternate ease-in-out;
+}
+
+    animation: hue-blur-pulse 2s infinite alternate ease-in-out;
+}
+
+/* Removed complicated fade-out logic to simplify and prevent flashing. 
+   The overlay fading in on top is sufficient. */
+
+.product-image.overlay.reveal {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+    z-index: 10;
+}
+
+/* Right/Bottom Section: Info */
+.product-info {
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 300;
+    margin: 0;
+    letter-spacing: -2px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.description p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 400px;
+    margin-bottom: 2rem;
+}
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.cta-button {
+    padding: 15px 30px;
+    font-size: 0.9rem;
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border: 1px solid var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cta-button:hover {
+    background-color: #555;
+    border-color: #555;
+}
+
+.cta-button.secondary {
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+.cta-button.secondary:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.cta-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #ccc;
+    border-color: #ccc;
+    color: #666;
+}
+
+.cta-button:disabled:hover {
+    background-color: #ccc;
+    border-color: #ccc;
+}
+
+.price {
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.message {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #4CAF50;
+    height: 1.2rem; /* Reserve space */
+    transition: opacity 0.3s ease;
+}
+
+.message.loading {
+    color: var(--text-color); /* Neutral color for loading */
+    animation: text-pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes text-pulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+.powered-by {
+    margin-top: 2rem;
+    opacity: 0.7;
+}
+
+.powered-by a {
+    color: var(--text-color);
+    border-bottom: 1px solid transparent;
+    transition: opacity 0.2s, border-bottom 0.2s;
+}
+
+.powered-by a:hover {
+    opacity: 1;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+    body {
+        overflow: auto;
+    }
+    
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-info {
+        padding: 2rem;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+}
